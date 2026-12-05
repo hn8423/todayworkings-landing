@@ -1,6 +1,38 @@
 {
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/service",
+      "destination": "/service/index.html"
+    },
+    {
+      "source": "/document",
+      "destination": "/document/index.html"
+    },
+    {
+      "source": "/sign",
+      "destination": "/sign/index.html"
+    },
+    {
+      "source": "/backoffice",
+      "destination": "/backoffice/index.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
