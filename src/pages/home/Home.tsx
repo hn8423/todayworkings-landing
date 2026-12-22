@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import RiskFineNotice from "../../common/riskFineNotice/RiskFineNotice";
+import CaseStudies from "../../common/caseStudies/CaseStudies";
 import styles from "./Home.module.scss";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { ScrollAnimationContainer } from "../../feature/scrollAnimation/ScrollAnimationContainer";
@@ -89,6 +91,9 @@ export default function Home() {
           />
         </div>
       </ScrollAnimationContainer>
+
+      {/* 위험성평가 과태료 안내 */}
+      <RiskFineNotice />
 
       {/* Features Problem Section */}
       <section className={styles.features_section}>
@@ -377,6 +382,9 @@ export default function Home() {
           </ScrollAnimationContainer>
         </div>
       </section>
+
+      {/* 도입 사례 */}
+      <CaseStudies />
 
       {/* Partnership Section */}
 
