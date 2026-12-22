@@ -1,0 +1,174 @@
+.notice_section {
+  background: #f5f7fa;
+  padding: 100px 0;
+
+  @media (max-width: 768px) {
+    padding: 64px 0;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #ffeaea;
+  color: #e5484d;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    font-size: 28px;
+  }
+}
+
+.description {
+  font-size: 18px;
+  color: #565656;
+  max-width: 760px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px;
+  height: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+  @media (max-width: 768px) {
+    padding: 24px;
+  }
+}
+
+.card_title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.schedule_list,
+.fine_list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schedule_item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #434343;
+  font-size: 15px;
+}
+
+.schedule_date {
+  font-size: 22px;
+  color: #3988ff;
+}
+
+.fine_item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eef0f3;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.fine_violation {
+  font-size: 16px;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.fine_amount {
+  font-size: 15px;
+  color: #e5484d;
+  font-weight: 600;
+  text-align: right;
+
+  @media (max-width: 768px) {
+    text-align: left;
+  }
+}
+
+.footer {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.solution {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.cta {
+  display: inline-block;
+  background-color: #3988ff;
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #2a72e0;
+  }
+}
+
+.source {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #888;
+}
