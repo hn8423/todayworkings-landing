@@ -66,7 +66,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     tag: "공공 · 연구기관",
     name: "한국화학연구원",
     logo: "/images/home/home_infinite_banner_2.png",
-    body: "연구실 안전작업허가서를 종이 대신 모바일로 작성하고, 승인과 이력 관리를 백오피스에서 하고 있습니다.",
+    body: "세 곳의 캠퍼스에서 연구실 안전작업허가서를 종이 대신 모바일로 작성하고, 승인과 이력 관리를 백오피스에서 통합 관리하고 있습니다.",
   },
   {
     tag: "제조 · 이차전지 소재",
