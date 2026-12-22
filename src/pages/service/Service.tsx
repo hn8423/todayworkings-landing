@@ -1,3 +1,4 @@
+import ExtraModules from "../../common/extraModules/ExtraModules";
 import { useEffect } from "react";
 import styles from "./Service.module.scss";
 import { ScrollAnimationContainer } from "../../feature/scrollAnimation/ScrollAnimationContainer";
@@ -351,6 +352,9 @@ export default function Service() {
           </div>
         </div>
       </section>
+
+      {/* 자격증·적격수급업체 관리 */}
+      <ExtraModules />
     </div>
   );
 }
