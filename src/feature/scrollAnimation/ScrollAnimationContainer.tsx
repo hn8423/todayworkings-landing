@@ -3,10 +3,11 @@ import styles from "./ScrollAnimationContainer.module.scss";
 
 export const ScrollAnimationContainer = ({
   children,
-  width,
+  desktopWidth,
 }: {
   children: React.ReactNode;
-  width?: string;
+  /** 넓은 화면에서만 쓰는 칸 너비. 1024px 이하에서는 CSS 가 100% 로 편다. */
+  desktopWidth?: string;
 }) => {
   const [isMounted, setIsMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -37,10 +38,15 @@ export const ScrollAnimationContainer = ({
     return () => observer.disconnect();
   }, [isMounted]);
 
+  const sizing = desktopWidth ? styles.sized : "";
+  const style = desktopWidth
+    ? ({ "--desktop-width": desktopWidth } as React.CSSProperties)
+    : undefined;
+
   // 서버 사이드 렌더링 시에는 애니메이션 없이 표시
   if (!isMounted) {
     return (
-      <div className={styles.container} style={width ? { width: width } : {}}>
+      <div className={`${styles.container} ${sizing}`} style={style}>
         {children}
       </div>
     );
@@ -49,8 +55,10 @@ export const ScrollAnimationContainer = ({
   return (
     <div
       ref={containerRef}
-      className={`${styles.container} ${isVisible ? styles.visible : ""}`}
-      style={width ? { width: width } : {}}
+      className={`${styles.container} ${sizing} ${
+        isVisible ? styles.visible : ""
+      }`}
+      style={style}
     >
       {children}
     </div>

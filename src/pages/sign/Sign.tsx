@@ -19,7 +19,7 @@ export default function Sign() {
         <ScrollAnimationContainer>
           <div className={styles.hero_image}>
             <img
-              src="/images/sign/todayworkings_sign_banner.png"
+              src="/images/sign/todayworkings_sign_banner.webp"
               alt="오늘의작업장"
             />
           </div>

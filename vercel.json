@@ -1,5 +1,10 @@
 {
+  "trailingSlash": false,
   "rewrites": [
+    {
+      "source": "/ax",
+      "destination": "/ax/index.html"
+    },
     {
       "source": "/about",
       "destination": "/about/index.html"
@@ -31,10 +36,6 @@
     {
       "source": "/faq",
       "destination": "/faq/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

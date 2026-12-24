@@ -92,6 +92,11 @@
   }
 }
 
+.nav_link {
+  color: #1f6fe5;
+  font-weight: 700;
+}
+
 .arrow {
   font-size: 12px;
   transition: transform 0.2s ease;
@@ -119,6 +124,7 @@
 }
 
 .dropdown_button {
+  display: block;
   width: 100%;
   background: none;
   border: none;
