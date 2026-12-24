@@ -17,3 +17,13 @@
   opacity: 1;
   transform: translateY(0%);
 }
+
+// 너비는 화면 크기를 아는 CSS 가 정한다. 스크립트로 정하면 미리 그린 HTML 이
+// 휴대폰에서도 데스크톱 너비로 나가 글자가 좁은 칸에 눌린다.
+.sized {
+  width: var(--desktop-width);
+
+  @media (max-width: 1024px) {
+    width: 100%;
+  }
+}

@@ -6,7 +6,6 @@ import AxStages from "../../common/ax/AxStages";
 import RiskFineNotice from "../../common/riskFineNotice/RiskFineNotice";
 import CaseStudies from "../../common/caseStudies/CaseStudies";
 import styles from "./Home.module.scss";
-import { useIsMobile } from "../../hooks/useIsMobile";
 import { ScrollAnimationContainer } from "../../feature/scrollAnimation/ScrollAnimationContainer";
 import { InfiniteScroll } from "../../common/infiniteScroll/InfiniteScroll";
 
@@ -30,8 +29,6 @@ const PARTNER_IMAGES = PARTNER_NAMES.map((name, index) => ({
 }));
 
 export default function Home() {
-  const isMobile = useIsMobile();
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -60,7 +57,7 @@ export default function Home() {
       {/* Features Problem Section */}
       <section className={styles.features_section}>
         <div className={styles.features_content}>
-          <ScrollAnimationContainer width={isMobile ? "100%" : "70%"}>
+          <ScrollAnimationContainer desktopWidth="70%">
             <div className={styles.features_container}>
               <div className={styles.features_grid}>
                 <div className={styles.feature_item}>
@@ -150,7 +147,7 @@ export default function Home() {
             </div>
           </ScrollAnimationContainer>
 
-          <ScrollAnimationContainer width={isMobile ? "100%" : "30%"}>
+          <ScrollAnimationContainer desktopWidth="30%">
             <div className={styles.problem_container}>
               <h2 className={styles.problem_title}>
                 종이 서류의
@@ -181,7 +178,7 @@ export default function Home() {
       {/* Benefits Section */}
       <section className={styles.benefits_section}>
         <div className={styles.benefits_content}>
-          <ScrollAnimationContainer width={isMobile ? "100%" : "35%"}>
+          <ScrollAnimationContainer desktopWidth="35%">
             <div className={styles.benefits_container}>
               <h2 className={styles.benefits_title}>
                 <span className={styles.highlight}>오늘의작업장</span>이
@@ -203,7 +200,7 @@ export default function Home() {
               *단, 새로운 커스터마이징 추가 시 비용 발생
             </p>
           </ScrollAnimationContainer>
-          <ScrollAnimationContainer width={isMobile ? "100%" : "65%"}>
+          <ScrollAnimationContainer desktopWidth="65%">
             <div className={styles.benefits_image}>
               <img
                 src="/images/home/todayworkings_home_2nd_banner.webp"
@@ -220,11 +217,6 @@ export default function Home() {
         <div className={styles.container}>
           <div className={styles.stats_grid}>
             <div
-              style={{
-                gridColumn: "1 / 2",
-                gridRow: "1 / 2",
-                display: isMobile ? "none" : "",
-              }}
               className={`${styles.stat_item_header}`}
             >
               <ScrollAnimationContainer>
@@ -238,10 +230,6 @@ export default function Home() {
             </div>
 
             <div
-              style={{
-                gridColumn: `${isMobile ? "1" : "2"} / 4`,
-                gridRow: "1 / 2",
-              }}
               className={`${styles.stats_header_content}`}
             >
               <ScrollAnimationContainer>
@@ -263,8 +251,8 @@ export default function Home() {
               style={{ gridColumn: "1 / 2", gridRow: "2 / 3" }}
             >
               <ScrollAnimationContainer>
-                <h3 className={styles.stat_title}>작업지연 방지</h3>
-                <div className={styles.stat_value}>43%</div>
+                <h3 className={styles.stat_title}>빠른 서명 요청</h3>
+                <p className={styles.stat_text}>서명 요청을 카카오톡으로 바로 보냅니다</p>
               </ScrollAnimationContainer>
             </div>
             <div
@@ -272,8 +260,8 @@ export default function Home() {
               style={{ gridColumn: "2 / 3", gridRow: "2 / 3" }}
             >
               <ScrollAnimationContainer>
-                <h3 className={styles.stat_title}>인건비 절감</h3>
-                <div className={styles.stat_value}>80%</div>
+                <h3 className={styles.stat_title}>한 번만 작성</h3>
+                <p className={styles.stat_text}>현장에서 쓴 서류가 백오피스에 그대로 모입니다</p>
               </ScrollAnimationContainer>
             </div>
             <div
@@ -281,8 +269,8 @@ export default function Home() {
               style={{ gridColumn: "3 / 4", gridRow: "2 / 3" }}
             >
               <ScrollAnimationContainer>
-                <h3 className={styles.stat_title}>과태료 및 사후증빙</h3>
-                <div className={styles.stat_value}>30%</div>
+                <h3 className={styles.stat_title}>사후증빙</h3>
+                <p className={styles.stat_text}>작성과 서명 기록을 언제든 찾아봅니다</p>
               </ScrollAnimationContainer>
             </div>
 
@@ -313,9 +301,9 @@ export default function Home() {
               <ScrollAnimationContainer>
                 <div className={styles.comparison_content}>
                   <h4 className={styles.comparison_subtitle}>
-                    PSM 현장 월 평균 수기 작성 서류 수
+                    현장마다 매일 쌓이던
                   </h4>
-                  <div className={styles.comparison_value_large}>약 100장+</div>
+                  <div className={styles.comparison_value_large}>종이 서류</div>
                 </div>
               </ScrollAnimationContainer>
             </div>
@@ -327,7 +315,7 @@ export default function Home() {
                 <h4 className={styles.comparison_subtitle_white}>
                   오늘의작업장은
                 </h4>
-                <div className={styles.comparison_value_white}>0장</div>
+                <div className={styles.comparison_value_white}>모바일로</div>
               </ScrollAnimationContainer>
             </div>
           </div>

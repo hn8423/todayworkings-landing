@@ -14,7 +14,7 @@ import {
 
 export default function Ax() {
   return (
-    <>
+    <div>
       <section className={styles.intro}>
         <div className={styles.container}>
           <h1 className={styles.intro_title}>{AX_INTRO.title}</h1>
@@ -135,6 +135,6 @@ export default function Ax() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }
