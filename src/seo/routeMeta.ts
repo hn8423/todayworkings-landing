@@ -6,66 +6,105 @@ export interface RouteMeta {
   readonly path: string;
   readonly title: string;
   readonly description: string;
+  /** sitemap에 적는 마지막 수정일 (YYYY-MM-DD). 본문을 고치면 함께 바꾼다. */
+  readonly lastModified: string;
+  /** 경로 표시(BreadcrumbList)에 쓰는 짧은 이름 */
+  readonly label: string;
 }
 
 export const ROUTE_META: readonly RouteMeta[] = [
   {
     path: "/",
-    title: "오늘의작업장 | 빠르게 시작하는 안전보건관리체계 시스템",
+    label: "홈",
+    title: "오늘의작업장 | 안전관리 AX, 모바일 안전작업허가서·위험성평가 시스템",
     description:
-      "안전작업허가서, 위험성평가 등 현장 안전서류를 모바일로 작성하고 백오피스에서 관리하는 안전보건관리체계 시스템, 오늘의작업장입니다.",
+      "안전작업허가서, 위험성평가, TBM, 전자서명을 모바일로 기록하고 백오피스에서 관리하는 안전관리 시스템 오늘의작업장. 결재 전 AI 검토를 더한 안전관리 AX를 준비하고 있습니다.",
+    lastModified: "2026-12-24",
+  },
+  {
+    path: "/ax",
+    label: "안전관리 AX",
+    title: "안전관리 AX란? 안전작업허가서·위험성평가에 AI를 잇는 방법 | 오늘의작업장",
+    description:
+      "안전관리 AX의 뜻, 디지털 전환과 다른 점, 업무별로 지금 되는 기능과 준비 중인 AI 기능을 정리했습니다. 결재 전 AI 검토와 AI 일일 안전 요약을 미리 확인하세요.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/about",
+    label: "회사 소개",
     title: "회사 소개 | 오늘의작업장",
     description:
       "오늘의 노력이 내일의 편안함을 보장하는 방법. 수많은 현장 서류를 혁신적인 솔루션으로 간소화하는 오늘의작업장을 소개합니다.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/service",
-    title: "서비스 소개 | 오늘의작업장",
+    label: "기능 소개",
+    title: "안전관리 시스템 기능 소개 | 오늘의작업장",
     description:
-      "종이 없는 현장의 시작. 안전보건관리체계 시스템 오늘의작업장과 함께 현장서류의 디지털화를 경험해 보세요.",
+      "TBM 회의록, 안전작업허가서, JSA 위험성평가, 점검표를 앱 하나로 작성하고 백오피스에서 관리합니다. 자격증 관리와 적격수급업체 관리까지 오늘의작업장 기능을 확인하세요.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/document",
-    title: "모바일 현장서류 작성 | 오늘의작업장",
+    label: "현장서류 관리",
+    title: "모바일 안전작업허가서·위험성평가·TBM 작성 | 오늘의작업장",
     description:
-      "지겨운 수기 작성은 이제 그만. 안전작업허가서, 위험성평가 등 현장서류를 현장에서 바로 모바일 앱으로 작성하세요.",
+      "일반·화기 안전작업허가서, 위험성평가, TBM 회의록, 안전서약서를 현장에서 모바일로 작성하는 방법을 화면으로 확인하세요. 가스농도 측정과 결재담당자 지정도 앱에서 합니다.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/sign",
-    title: "전자서명·카카오톡 알림 | 오늘의작업장",
+    label: "서명과 결재",
+    title: "현장 전자서명·카카오톡 서명 알림 | 오늘의작업장",
     description:
-      "필요한 정보만 입력하면 서명 요청부터 카카오톡 알림까지. 오늘의작업장으로 간편해진 현장 서명 프로세스를 경험하세요.",
+      "결재 현황 확인부터 전자서명, 카카오톡 서명 요청까지. 일용직 근로자와 떨어져 있는 승인권자의 서명을 모바일로 받는 방법을 확인하세요.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/backoffice",
-    title: "백오피스 데이터 관리 | 오늘의작업장",
+    label: "백오피스",
+    title: "안전관리 백오피스: 현황판·서류 조회·엑셀 | 오늘의작업장",
     description:
-      "모바일 앱과 백오피스 연동으로 실시간 데이터 관리. 현장서류 관리는 물론 근로자 관리까지 한 곳에서 해결하세요.",
+      "모바일 앱에서 작성한 안전작업허가서와 위험성평가를 백오피스에서 실시간으로 조회하고 엑셀로 내려받으세요. 회원 승인과 공지사항 관리도 한 곳에서 합니다.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/pricing",
-    title: "가격 안내 | 오늘의작업장",
+    label: "가격 안내",
+    title: "안전관리 시스템 가격 안내 | 오늘의작업장",
     description:
-      "서비스 항목, 사용량, 사업장 규모에 맞춘 오늘의작업장 가격 플랜. 계약부터 현장 세팅까지 도입 과정을 확인하세요.",
+      "오늘의작업장 연간 요금은 현장 시작형 240만원, 현장 운영형 480만원, 본사 통합형 960만원입니다(VAT 별도). 도입 문의부터 현장 적용까지의 과정도 확인하세요.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/contact",
+    label: "도입 문의",
     title: "도입 문의 | 오늘의작업장",
     description:
       "서비스 설명, 도입, 견적, 미팅 등 오늘의작업장 안전보건관리체계 시스템에 대해 궁금한 점을 문의해 주세요.",
+    lastModified: "2026-12-24",
   },
   {
     path: "/faq",
+    label: "자주 묻는 질문",
     title: "자주 묻는 질문 | 오늘의작업장",
     description:
-      "오늘의작업장 도입, 사용 방법, 현장서류 작성과 관리에 대해 자주 묻는 질문과 답변을 확인하세요.",
+      "계약 절차, 현장 세팅 기간, 체험 방법, 중대재해처벌법 대응, 서류 다운로드까지 오늘의작업장 도입 전에 자주 묻는 질문과 답변을 확인하세요.",
+    lastModified: "2026-12-24",
   },
 ];
 
 export const DEFAULT_ROUTE_META: RouteMeta = ROUTE_META[0];
+
+/** 없는 주소에 보여 주는 페이지. 검색 결과에 나오지 않게 noindex를 단다. */
+export const NOT_FOUND_META: RouteMeta = {
+  path: "/404",
+  label: "페이지 없음",
+  title: "페이지를 찾을 수 없습니다 | 오늘의작업장",
+  description: "주소가 바뀌었거나 없는 페이지입니다. 오늘의작업장 홈에서 다시 찾아보세요.",
+  lastModified: "2026-12-24",
+};
 
 function normalizePath(path: string): string {
   const trimmed = path.length > 1 ? path.replace(/\/+$/, "") : path;
@@ -74,5 +113,5 @@ function normalizePath(path: string): string {
 
 export function findRouteMeta(path: string): RouteMeta {
   const normalized = normalizePath(path);
-  return ROUTE_META.find((meta) => meta.path === normalized) ?? DEFAULT_ROUTE_META;
+  return ROUTE_META.find((meta) => meta.path === normalized) ?? NOT_FOUND_META;
 }

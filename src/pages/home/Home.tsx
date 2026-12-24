@@ -1,96 +1,55 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import AxHero from "../../common/ax/AxHero";
+import AxMap from "../../common/ax/AxMap";
+import AxStages from "../../common/ax/AxStages";
 import RiskFineNotice from "../../common/riskFineNotice/RiskFineNotice";
 import CaseStudies from "../../common/caseStudies/CaseStudies";
 import styles from "./Home.module.scss";
-import { useIsMobile } from "../../hooks/useIsMobile";
 import { ScrollAnimationContainer } from "../../feature/scrollAnimation/ScrollAnimationContainer";
 import { InfiniteScroll } from "../../common/infiniteScroll/InfiniteScroll";
 
+// 파트너 로고
+const PARTNER_NAMES = [
+  "에코프로머티리얼즈",
+  "한국화학연구원",
+  "인천창조경제혁신센터",
+  "벤처기업협회",
+  "인천대학교",
+  "페이워크",
+  "케이토픽",
+  "한국남동발전",
+  "중소벤처기업진흥공단",
+];
+
+const PARTNER_IMAGES = PARTNER_NAMES.map((name, index) => ({
+  src: `/images/home/home_infinite_banner_${index + 1}.png`,
+  alt: name,
+  name,
+}));
+
 export default function Home() {
-  const isMobile = useIsMobile();
-
-  // 파트너 이미지 데이터
-  const partnerImages = [
-    {
-      src: "/images/home/home_infinite_banner_1.png",
-      alt: "banner_1",
-      name: "banner_1",
-    },
-    {
-      src: "/images/home/home_infinite_banner_2.png",
-      alt: "banner_2",
-      name: "banner_2",
-    },
-    {
-      src: "/images/home/home_infinite_banner_3.png",
-      alt: "banner_3",
-      name: "banner_3",
-    },
-    {
-      src: "/images/home/home_infinite_banner_4.png",
-      alt: "banner_4",
-      name: "banner_4",
-    },
-    {
-      src: "/images/home/home_infinite_banner_5.png",
-      alt: "banner_5",
-      name: "banner_5",
-    },
-    {
-      src: "/images/home/home_infinite_banner_6.png",
-      alt: "banner_6",
-      name: "banner_6",
-    },
-    {
-      src: "/images/home/home_infinite_banner_7.png",
-      alt: "banner_7",
-      name: "banner_7",
-    },
-    {
-      src: "/images/home/home_infinite_banner_8.png",
-      alt: "banner_8",
-      name: "banner_8",
-    },
-    {
-      src: "/images/home/home_infinite_banner_9.png",
-      alt: "banner_9",
-      name: "banner_9",
-    },
-  ];
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
     <div className={styles.home_container}>
-      {/* Hero Section */}
-      <ScrollAnimationContainer>
-        <section className={styles.hero_section}>
-          <div className={styles.hero_content}>
-            <div className={styles.hero_badge}>
-              데이터기반 현장 서류관리 플랫폼
-            </div>
-            <h1 className={styles.hero_title}>안전보건관리체계 시스템</h1>
-            <p className={styles.hero_title}>
-              오늘의작업장과 함께 데이터로 관리하세요!
-            </p>
-            <br />
-            <p className={styles.hero_description}>
-              TBM 일지, 안전작업허가서부터 위험성평가, 품의서까지!
-            </p>
-          </div>
-        </section>
-      </ScrollAnimationContainer>
+      <AxHero />
+      <AxStages />
 
+      {/* 지금 쓰는 앱 화면 */}
       <ScrollAnimationContainer>
         <div className={styles.hero_image}>
           <img
-            src="/images/home/todayworkings_home_banner.png"
-            alt="오늘의작업장"
+            src="/images/home/todayworkings_home_banner.webp"
+            alt="오늘의작업장 모바일 앱의 안전작업허가서, 위험성평가, TBM 회의록 화면"
+            loading="lazy"
           />
         </div>
       </ScrollAnimationContainer>
+
+      <AxMap showMore />
 
       {/* 위험성평가 과태료 안내 */}
       <RiskFineNotice />
@@ -98,14 +57,15 @@ export default function Home() {
       {/* Features Problem Section */}
       <section className={styles.features_section}>
         <div className={styles.features_content}>
-          <ScrollAnimationContainer width={isMobile ? "100%" : "70%"}>
+          <ScrollAnimationContainer desktopWidth="70%">
             <div className={styles.features_container}>
               <div className={styles.features_grid}>
                 <div className={styles.feature_item}>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/home/home_computer.png"
-                      alt="종이 보관을 위한 물리적인 장소 없음"
+                      src="/images/home/home_computer.webp"
+                      alt="종이 보관 장소가 필요 없는 PC 화면"
+                      loading="lazy"
                     />
                   </div>
                   <h3 className={styles.feature_title}>
@@ -117,8 +77,9 @@ export default function Home() {
                 <div className={styles.feature_item}>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/home/home_document.png"
-                      alt="종이 보관을 위한 물리적인 장소 없음"
+                      src="/images/home/home_document.webp"
+                      alt="서류 분실과 훼손 걱정이 없는 디지털 문서"
+                      loading="lazy"
                     />
                   </div>
                   <h3 className={styles.feature_title}>
@@ -129,8 +90,9 @@ export default function Home() {
                 <div className={styles.feature_item}>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/home/home_graph.png"
-                      alt="종이 보관을 위한 물리적인 장소 없음"
+                      src="/images/home/home_graph.webp"
+                      alt="현장 데이터를 보여 주는 그래프"
+                      loading="lazy"
                     />
                   </div>
                   <h3 className={styles.feature_title}>
@@ -142,8 +104,9 @@ export default function Home() {
                 <div className={styles.feature_item}>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/home/home_bell.png"
-                      alt="종이 보관을 위한 물리적인 장소 없음"
+                      src="/images/home/home_bell.webp"
+                      alt="카카오톡 승인 알림"
+                      loading="lazy"
                     />
                   </div>
                   <h3 className={styles.feature_title}>
@@ -155,8 +118,9 @@ export default function Home() {
                 <div className={styles.feature_item}>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/home/home_inspect.png"
-                      alt="종이 보관을 위한 물리적인 장소 없음"
+                      src="/images/home/home_inspect.webp"
+                      alt="필수 값 점검"
+                      loading="lazy"
                     />
                   </div>
                   <h3 className={styles.feature_title}>
@@ -168,8 +132,9 @@ export default function Home() {
                 <div className={styles.feature_item}>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/home/home_highfive.png"
-                      alt="종이 보관을 위한 물리적인 장소 없음"
+                      src="/images/home/home_highfive.webp"
+                      alt="공동 개발을 마치고 손을 맞대는 모습"
+                      loading="lazy"
                     />
                   </div>
                   <h3 className={styles.feature_title}>
@@ -182,7 +147,7 @@ export default function Home() {
             </div>
           </ScrollAnimationContainer>
 
-          <ScrollAnimationContainer width={isMobile ? "100%" : "30%"}>
+          <ScrollAnimationContainer desktopWidth="30%">
             <div className={styles.problem_container}>
               <h2 className={styles.problem_title}>
                 종이 서류의
@@ -203,7 +168,9 @@ export default function Home() {
                 작업 지연 시간을 줄일 수 있습니다.
               </p>
             </div>
-            <button className={styles.contact_button}>문의하기</button>
+            <Link to="/contact" className={styles.contact_button}>
+              문의하기
+            </Link>
           </ScrollAnimationContainer>
         </div>
       </section>
@@ -211,7 +178,7 @@ export default function Home() {
       {/* Benefits Section */}
       <section className={styles.benefits_section}>
         <div className={styles.benefits_content}>
-          <ScrollAnimationContainer width={isMobile ? "100%" : "35%"}>
+          <ScrollAnimationContainer desktopWidth="35%">
             <div className={styles.benefits_container}>
               <h2 className={styles.benefits_title}>
                 <span className={styles.highlight}>오늘의작업장</span>이
@@ -233,11 +200,12 @@ export default function Home() {
               *단, 새로운 커스터마이징 추가 시 비용 발생
             </p>
           </ScrollAnimationContainer>
-          <ScrollAnimationContainer width={isMobile ? "100%" : "65%"}>
+          <ScrollAnimationContainer desktopWidth="65%">
             <div className={styles.benefits_image}>
               <img
-                src="/images/home/todayworkings_home_2nd_banner.png"
-                alt="benefits_image"
+                src="/images/home/todayworkings_home_2nd_banner.webp"
+                alt="오늘의작업장과 개발 외주의 초기 비용, 개발 기간, 유지보수 비교표"
+                loading="lazy"
               />
             </div>
           </ScrollAnimationContainer>
@@ -249,11 +217,6 @@ export default function Home() {
         <div className={styles.container}>
           <div className={styles.stats_grid}>
             <div
-              style={{
-                gridColumn: "1 / 2",
-                gridRow: "1 / 2",
-                display: isMobile ? "none" : "",
-              }}
               className={`${styles.stat_item_header}`}
             >
               <ScrollAnimationContainer>
@@ -267,10 +230,6 @@ export default function Home() {
             </div>
 
             <div
-              style={{
-                gridColumn: `${isMobile ? "1" : "2"} / 4`,
-                gridRow: "1 / 2",
-              }}
               className={`${styles.stats_header_content}`}
             >
               <ScrollAnimationContainer>
@@ -292,8 +251,8 @@ export default function Home() {
               style={{ gridColumn: "1 / 2", gridRow: "2 / 3" }}
             >
               <ScrollAnimationContainer>
-                <h3 className={styles.stat_title}>작업지연 방지</h3>
-                <div className={styles.stat_value}>43%</div>
+                <h3 className={styles.stat_title}>빠른 서명 요청</h3>
+                <p className={styles.stat_text}>서명 요청을 카카오톡으로 바로 보냅니다</p>
               </ScrollAnimationContainer>
             </div>
             <div
@@ -301,8 +260,8 @@ export default function Home() {
               style={{ gridColumn: "2 / 3", gridRow: "2 / 3" }}
             >
               <ScrollAnimationContainer>
-                <h3 className={styles.stat_title}>인건비 절감</h3>
-                <div className={styles.stat_value}>80%</div>
+                <h3 className={styles.stat_title}>한 번만 작성</h3>
+                <p className={styles.stat_text}>현장에서 쓴 서류가 백오피스에 그대로 모입니다</p>
               </ScrollAnimationContainer>
             </div>
             <div
@@ -310,8 +269,8 @@ export default function Home() {
               style={{ gridColumn: "3 / 4", gridRow: "2 / 3" }}
             >
               <ScrollAnimationContainer>
-                <h3 className={styles.stat_title}>과태료 및 사후증빙</h3>
-                <div className={styles.stat_value}>30%</div>
+                <h3 className={styles.stat_title}>사후증빙</h3>
+                <p className={styles.stat_text}>작성과 서명 기록을 언제든 찾아봅니다</p>
               </ScrollAnimationContainer>
             </div>
 
@@ -342,9 +301,9 @@ export default function Home() {
               <ScrollAnimationContainer>
                 <div className={styles.comparison_content}>
                   <h4 className={styles.comparison_subtitle}>
-                    PSM 현장 월 평균 수기 작성 서류 수
+                    현장마다 매일 쌓이던
                   </h4>
-                  <div className={styles.comparison_value_large}>약 100장+</div>
+                  <div className={styles.comparison_value_large}>종이 서류</div>
                 </div>
               </ScrollAnimationContainer>
             </div>
@@ -356,7 +315,7 @@ export default function Home() {
                 <h4 className={styles.comparison_subtitle_white}>
                   오늘의작업장은
                 </h4>
-                <div className={styles.comparison_value_white}>0장</div>
+                <div className={styles.comparison_value_white}>모바일로</div>
               </ScrollAnimationContainer>
             </div>
           </div>
@@ -372,6 +331,7 @@ export default function Home() {
                 <iframe
                   src="https://www.youtube.com/embed/fuLQyecjQjQ"
                   title="오늘의작업장 소개 영상"
+                  loading="lazy"
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
@@ -390,7 +350,7 @@ export default function Home() {
 
       <div className={styles.scroll_section}>
         <InfiniteScroll
-          images={partnerImages.slice(0, 9)}
+          images={PARTNER_IMAGES}
           speed={25}
           direction="left"
           pauseOnHover={true}

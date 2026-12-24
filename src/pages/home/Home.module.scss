@@ -81,6 +81,7 @@
 
 .contact_button {
   display: block;
+  width: fit-content;
   background-color: #3988ff;
   color: white;
   border: none;
@@ -113,6 +114,7 @@
   .features_content {
     display: flex;
     justify-content: center;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     gap: 30px;
@@ -284,6 +286,11 @@
 }
 
 .stats_header_content {
+  grid-column: 2 / 4;
+  grid-row: 1 / 2;
+  @media (max-width: 1024px) {
+    grid-column: 1 / 4;
+  }
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -333,7 +340,12 @@
 }
 
 .stat_item_header {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
   overflow: hidden;
+  @media (max-width: 1024px) {
+    display: none;
+  }
   border-radius: 20px;
 
   .stats_icon {
@@ -370,10 +382,11 @@
       margin-bottom: 15px;
     }
 
-    .stat_value {
+    .stat_text {
       color: white;
-      font-size: 42px;
+      font-size: 22px;
       font-weight: 700;
+      line-height: 1.45;
     }
   }
 
@@ -388,10 +401,11 @@
       margin-bottom: 15px;
     }
 
-    .stat_value {
+    .stat_text {
       color: white;
-      font-size: 42px;
+      font-size: 22px;
       font-weight: 700;
+      line-height: 1.45;
     }
   }
 
@@ -411,7 +425,7 @@
 
   // Comparison Cards
   &.stat_item_comparison_left {
-    background: url("/images/home/home_papers.png") center;
+    background: url("/images/home/home_papers.webp") center;
     background-size: cover;
 
     display: flex;
@@ -442,12 +456,6 @@
   font-size: 16px;
   font-weight: 500;
   margin: 0 0 15px 0;
-}
-
-.stat_value {
-  font-size: 42px;
-  font-weight: 700;
-  margin: 0;
 }
 
 .data_title {

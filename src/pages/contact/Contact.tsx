@@ -135,7 +135,7 @@ export default function Contact() {
       {/* Hero Section */}
       <section className={styles.hero_section}>
         <div className={styles.container}>
-          <h1 className={styles.hero_title}>Contact</h1>
+          <h1 className={styles.hero_title}>도입 문의</h1>
 
           <div className={styles.contact_info_list}>
             <div className={styles.contact_item}>

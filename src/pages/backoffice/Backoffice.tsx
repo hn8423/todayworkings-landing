@@ -21,7 +21,7 @@ export default function Backoffice() {
       <ScrollAnimationContainer>
         <div className={styles.hero_image}>
           <img
-            src="/images/backoffice/todayworkings_backoffice_banner.png"
+            src="/images/backoffice/todayworkings_backoffice_banner.webp"
             alt="오늘의작업장"
           />
         </div>
@@ -67,7 +67,7 @@ export default function Backoffice() {
               </div>
               <div className={styles.feature_image}>
                 <img
-                  src="/images/backoffice/backoffice_cross_image_1.png"
+                  src="/images/backoffice/backoffice_cross_image_1.webp"
                   alt="실시간 통계현황"
                   className={styles.mobile_image}
                 />

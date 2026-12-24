@@ -10,6 +10,7 @@ describe("buildRoutePages", () => {
   it("creates one html file per route", () => {
     expect(pages.map((page) => page.fileName)).toEqual([
       "index.html",
+      "ax/index.html",
       "about/index.html",
       "service/index.html",
       "document/index.html",
