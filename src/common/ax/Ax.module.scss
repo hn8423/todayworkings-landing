@@ -565,6 +565,48 @@ $alert: #c2410c;
   th .status {
     margin-left: 8px;
   }
+
+  // 휴대폰에서는 옆으로 밀지 않아도 AX 열까지 보이게 업무별로 쌓는다
+  @media (max-width: 768px) {
+    display: block;
+    min-width: 0;
+
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+    }
+
+    tr {
+      padding: 20px 0;
+      border-top: 1px solid $line;
+    }
+
+    tbody th {
+      padding: 0 0 10px;
+      border-bottom: none;
+      font-size: 18px;
+    }
+
+    td {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 12px;
+      padding: 8px 12px;
+      border-bottom: none;
+
+      &::before {
+        content: attr(data-label);
+        color: #5b6b85;
+        font-weight: 500;
+      }
+    }
+  }
 }
 
 .principles {

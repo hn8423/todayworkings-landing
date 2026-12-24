@@ -72,9 +72,9 @@ export default function Ax() {
                 {AX_COMPARISON.map((row) => (
                   <tr key={row.topic}>
                     <th scope="row">{row.topic}</th>
-                    <td>{row.paper}</td>
-                    <td>{row.digital}</td>
-                    <td>{row.ax}</td>
+                    <td data-label="종이">{row.paper}</td>
+                    <td data-label="디지털">{row.digital}</td>
+                    <td data-label="AX 준비 중">{row.ax}</td>
                   </tr>
                 ))}
               </tbody>
