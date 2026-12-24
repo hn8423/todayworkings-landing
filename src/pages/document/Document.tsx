@@ -29,7 +29,7 @@ export default function Document() {
       <ScrollAnimationContainer>
         <div className={styles.hero_image}>
           <img
-            src="/images/document/todayworkings_document_banner.png"
+            src="/images/document/todayworkings_document_banner.webp"
             alt="오늘의작업장"
           />
         </div>
@@ -108,7 +108,7 @@ export default function Document() {
               </div>
               <div className={styles.feature_image}>
                 <img
-                  src="/images/document/document_cross_image_3.png"
+                  src="/images/document/document_cross_image_3.webp"
                   alt="서명 확인도 여기서 바로!"
                   className={styles.mobile_image}
                 />

@@ -2,11 +2,8 @@ import ExtraModules from "../../common/extraModules/ExtraModules";
 import { useEffect } from "react";
 import styles from "./Service.module.scss";
 import { ScrollAnimationContainer } from "../../feature/scrollAnimation/ScrollAnimationContainer";
-import { useIsMobile } from "../../hooks/useIsMobile";
 
 export default function Service() {
-  const isMobile = useIsMobile();
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -49,6 +46,7 @@ export default function Service() {
           <iframe
             src="https://www.youtube.com/embed/fuLQyecjQjQ"
             title="오늘의작업장 소개 영상"
+            loading="lazy"
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -65,29 +63,24 @@ export default function Service() {
               style={{ gridColumn: "1 / 2", gridRow: "1 / 3" }}
               className={styles.stat_item}
             >
-              <h3 className={styles.stat_title}>작업지연 방지</h3>
-              <div className={styles.stat_value}>43%</div>
+              <h3 className={styles.stat_title}>빠른 서명 요청</h3>
+              <p className={styles.stat_text}>서명 요청을 카카오톡으로 바로 보냅니다</p>
             </div>
             <div
               style={{ gridColumn: "2 / 3", gridRow: "1 / 3" }}
               className={styles.stat_item}
             >
-              <h3 className={styles.stat_title}>인건비 절감</h3>
-              <div className={styles.stat_value}>80%</div>
+              <h3 className={styles.stat_title}>한 번만 작성</h3>
+              <p className={styles.stat_text}>현장에서 쓴 서류가 백오피스에 그대로 모입니다</p>
             </div>
             <div
               style={{ gridColumn: "3 / 4", gridRow: "1 / 3" }}
               className={styles.stat_item}
             >
-              <h3 className={styles.stat_title}>과태료 및 사후증빙</h3>
-              <div className={styles.stat_value}>30%</div>
+              <h3 className={styles.stat_title}>사후증빙</h3>
+              <p className={styles.stat_text}>작성과 서명 기록을 언제든 찾아봅니다</p>
             </div>
             <div
-              style={{
-                gridColumn: "1 / 4",
-                gridRow: "3 / 6",
-                display: isMobile ? "none" : "",
-              }}
               className={`${styles.stat_item} ${styles.service_banner}`}
             />
           </div>
@@ -119,7 +112,7 @@ export default function Service() {
                   </div>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/service/service_image_1.png"
+                      src="/images/service/service_image_1.webp"
                       alt="APP 서비스"
                     />
                   </div>
@@ -147,7 +140,7 @@ export default function Service() {
                   </div>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/service/service_image_2.png"
+                      src="/images/service/service_image_2.webp"
                       alt="BACKOFFICE 관리자페이지"
                     />
                   </div>
@@ -169,7 +162,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_1.png"
+                  src="/images/service/service_character_image_1.webp"
                   alt="서비스 특징 1"
                   className={styles.characteristic_image}
                 />
@@ -179,7 +172,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_2.png"
+                  src="/images/service/service_character_image_2.webp"
                   alt="서비스 특징 2"
                   className={styles.characteristic_image}
                 />
@@ -189,7 +182,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_3.png"
+                  src="/images/service/service_character_image_3.webp"
                   alt="서비스 특징 3"
                   className={styles.characteristic_image}
                 />
@@ -199,7 +192,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_4.png"
+                  src="/images/service/service_character_image_4.webp"
                   alt="서비스 특징 4"
                   className={styles.characteristic_image}
                 />
@@ -209,7 +202,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_5.png"
+                  src="/images/service/service_character_image_5.webp"
                   alt="서비스 특징 5"
                   className={styles.characteristic_image}
                 />
@@ -219,7 +212,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_6.png"
+                  src="/images/service/service_character_image_6.webp"
                   alt="서비스 특징 6"
                   className={styles.characteristic_image}
                 />

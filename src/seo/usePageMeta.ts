@@ -1,6 +1,11 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { toAbsoluteUrl } from "./metaTags";
+import {
+  STRUCTURED_DATA_ID,
+  robotsContent,
+  serializeStructuredData,
+  toAbsoluteUrl,
+} from "./metaTags";
 import { findRouteMeta } from "./routeMeta";
 
 function setAttribute(selector: string, attribute: string, value: string): void {
@@ -17,11 +22,17 @@ export function usePageMeta(): void {
 
     document.title = meta.title;
     setAttribute('meta[name="description"]', "content", meta.description);
+    setAttribute('meta[name="robots"]', "content", robotsContent(meta));
     setAttribute('link[rel="canonical"]', "href", url);
     setAttribute('meta[property="og:title"]', "content", meta.title);
     setAttribute('meta[property="og:description"]', "content", meta.description);
     setAttribute('meta[property="og:url"]', "content", url);
     setAttribute('meta[name="twitter:title"]', "content", meta.title);
     setAttribute('meta[name="twitter:description"]', "content", meta.description);
+
+    const structuredData = document.getElementById(STRUCTURED_DATA_ID);
+    if (structuredData) {
+      structuredData.textContent = serializeStructuredData(meta);
+    }
   }, [pathname]);
 }

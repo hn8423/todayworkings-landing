@@ -172,11 +172,12 @@ export default function FAQ() {
             먼저 오늘의작업장은 중대재해처벌법의 판례문에 대해 지속적으로 내용
             업데이트 및 분석을 하고 있습니다.
             <br />
-            그러나 아직 시행 초기라 대법원 판례가 나오지 않았고 산업안전보건법과
-            중대재해처벌법 관련하여 많은 이슈가 발생하고 있는 상황입니다.
+            대법원은 2023년 12월 28일 첫 판결(2023도12316)에서 원청 대표이사의
+            실형을 확정했고, 하나의 사고로 산업안전보건법과 중대재해처벌법을 함께
+            위반한 경우를 상상적 경합으로 보았습니다.
           </p>
 
-          <p>현재 나와있는 판례문을 분석해보면,</p>
+          <p>그 전까지 나온 초기 하급심 판결 12건을 분석해보면,</p>
 
           <div className={styles.law_analysis}>
             <ul>
@@ -318,7 +319,16 @@ export default function FAQ() {
               <div key={item.id} className={styles.faq_item}>
                 <div
                   className={styles.faq_question}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={openItems.includes(item.id)}
+                  aria-controls={`faq-answer-${item.id}`}
                   onClick={() => toggleItem(item.id)}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    toggleItem(item.id);
+                  }}
                 >
                   <h3 className={styles.question_text}>{item.question}</h3>
                   <span
@@ -330,11 +340,14 @@ export default function FAQ() {
                   </span>
                 </div>
 
-                {openItems.includes(item.id) && (
-                  <div className={styles.faq_answer}>
-                    <div className={styles.answer_content}>{item.answer}</div>
-                  </div>
-                )}
+                {/* 검색 로봇도 답변을 읽을 수 있게 닫혀 있어도 HTML에는 남긴다 */}
+                <div
+                  id={`faq-answer-${item.id}`}
+                  className={styles.faq_answer}
+                  hidden={!openItems.includes(item.id)}
+                >
+                  <div className={styles.answer_content}>{item.answer}</div>
+                </div>
               </div>
             ))}
           </div>
