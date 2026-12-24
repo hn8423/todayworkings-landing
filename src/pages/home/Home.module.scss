@@ -81,6 +81,7 @@
 
 .contact_button {
   display: block;
+  width: fit-content;
   background-color: #3988ff;
   color: white;
   border: none;
@@ -411,7 +412,7 @@
 
   // Comparison Cards
   &.stat_item_comparison_left {
-    background: url("/images/home/home_papers.png") center;
+    background: url("/images/home/home_papers.webp") center;
     background-size: cover;
 
     display: flex;

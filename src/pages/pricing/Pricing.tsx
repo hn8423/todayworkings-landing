@@ -90,7 +90,7 @@ export default function Pricing() {
             </div>
             <div className={styles.feature_image}>
               <img
-                src="/images/pricing/todayworkings_pricing_banner.png"
+                src="/images/pricing/todayworkings_pricing_banner.webp"
                 alt="오늘의작업장 커스터마이징 서비스"
                 className={styles.customizing_image}
               />
@@ -222,7 +222,7 @@ export default function Pricing() {
               <div className={styles.process_item}>
                 <div className={styles.process_image_container}>
                   <img
-                    src="/images/pricing/pricing_process_image_6.png"
+                    src="/images/pricing/pricing_process_image_6.webp"
                     alt="현장 도입 및 계약 진행"
                     className={styles.process_image}
                   />
@@ -268,13 +268,13 @@ export default function Pricing() {
         <div className={styles.container}>
           <h2 className={styles.section_title}>
             <span className={styles.lowlight}>
-              사용자 수 상관 없이, 쓰는 만큼만
+              사용자 수 상관없이, 연간 고정 요금으로
             </span>
             <br />
             합리적인 오늘의작업장 연간 구독플랜
           </h2>
           <p className={styles.section_subtitle}>
-            * 기본 스토리지 초과, 서류 커스터마이징 가격 별도
+            * VAT 별도. 기본 스토리지 초과, 서류 커스터마이징 가격 별도
           </p>
           <div className={styles.pricing_cards}>
             {pricingPlans.map((plan) => (

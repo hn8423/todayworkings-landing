@@ -27,6 +27,11 @@
     "vitest.config.ts",
     "plugins",
     "src/seo/routeMeta.ts",
-    "src/seo/metaTags.ts"
+    "src/seo/metaTags.ts",
+    "src/seo/prerender.ts",
+    "src/seo/sitemap.ts",
+    "src/seo/structuredData.ts",
+    "src/content/axContent.ts",
+    "src/pages/pricing/pricingPlans.ts"
   ]
 }

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildHeadTags, injectHeadTags, toAbsoluteUrl } from "./metaTags";
-import { DEFAULT_ROUTE_META, ROUTE_META, SITE_URL, findRouteMeta } from "./routeMeta";
+import { buildHeadTags, injectHeadTags, robotsContent, toAbsoluteUrl } from "./metaTags";
+import {
+  DEFAULT_ROUTE_META,
+  NOT_FOUND_META,
+  ROUTE_META,
+  SITE_URL,
+  findRouteMeta,
+} from "./routeMeta";
 
 const TEMPLATE = `<!DOCTYPE html>
 <html lang="ko">
@@ -22,7 +28,13 @@ describe("toAbsoluteUrl", () => {
 });
 
 describe("buildHeadTags", () => {
-  const meta = { path: "/about", title: "회사 소개 | 오늘의작업장", description: "설명" };
+  const meta = {
+    path: "/about",
+    label: "회사 소개",
+    title: "회사 소개 | 오늘의작업장",
+    description: "설명",
+    lastModified: "2026-12-24",
+  };
 
   it("includes title, description, canonical and open graph tags", () => {
     const html = buildHeadTags(meta);
@@ -42,6 +54,13 @@ describe("buildHeadTags", () => {
     expect(html).toContain("<title>A &amp; &quot;B&quot; &lt;C&gt;</title>");
     expect(html).toContain('content="x&#39;y"');
     expect(html).not.toContain("<C>");
+  });
+});
+
+describe("robots", () => {
+  it("lets search engines index public pages but not the 404 page", () => {
+    ROUTE_META.forEach((meta) => expect(robotsContent(meta)).toContain("index, follow"));
+    expect(robotsContent(NOT_FOUND_META)).toBe("noindex");
   });
 });
 
@@ -73,6 +92,7 @@ describe("ROUTE_META", () => {
     const paths = ROUTE_META.map((meta) => meta.path);
     expect(paths).toEqual([
       "/",
+      "/ax",
       "/about",
       "/service",
       "/document",
@@ -104,7 +124,7 @@ describe("findRouteMeta", () => {
     expect(findRouteMeta("/pricing/").path).toBe("/pricing");
   });
 
-  it("falls back to the home meta for an unknown path", () => {
-    expect(findRouteMeta("/unknown")).toBe(DEFAULT_ROUTE_META);
+  it("falls back to the not found meta for an unknown path", () => {
+    expect(findRouteMeta("/unknown")).toBe(NOT_FOUND_META);
   });
 });

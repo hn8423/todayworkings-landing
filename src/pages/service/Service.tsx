@@ -49,6 +49,7 @@ export default function Service() {
           <iframe
             src="https://www.youtube.com/embed/fuLQyecjQjQ"
             title="오늘의작업장 소개 영상"
+            loading="lazy"
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -119,7 +120,7 @@ export default function Service() {
                   </div>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/service/service_image_1.png"
+                      src="/images/service/service_image_1.webp"
                       alt="APP 서비스"
                     />
                   </div>
@@ -147,7 +148,7 @@ export default function Service() {
                   </div>
                   <div className={styles.feature_image}>
                     <img
-                      src="/images/service/service_image_2.png"
+                      src="/images/service/service_image_2.webp"
                       alt="BACKOFFICE 관리자페이지"
                     />
                   </div>
@@ -169,7 +170,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_1.png"
+                  src="/images/service/service_character_image_1.webp"
                   alt="서비스 특징 1"
                   className={styles.characteristic_image}
                 />
@@ -179,7 +180,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_2.png"
+                  src="/images/service/service_character_image_2.webp"
                   alt="서비스 특징 2"
                   className={styles.characteristic_image}
                 />
@@ -189,7 +190,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_3.png"
+                  src="/images/service/service_character_image_3.webp"
                   alt="서비스 특징 3"
                   className={styles.characteristic_image}
                 />
@@ -199,7 +200,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_4.png"
+                  src="/images/service/service_character_image_4.webp"
                   alt="서비스 특징 4"
                   className={styles.characteristic_image}
                 />
@@ -209,7 +210,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_5.png"
+                  src="/images/service/service_character_image_5.webp"
                   alt="서비스 특징 5"
                   className={styles.characteristic_image}
                 />
@@ -219,7 +220,7 @@ export default function Service() {
             <ScrollAnimationContainer>
               <div className={styles.characteristic_item}>
                 <img
-                  src="/images/service/service_character_image_6.png"
+                  src="/images/service/service_character_image_6.webp"
                   alt="서비스 특징 6"
                   className={styles.characteristic_image}
                 />

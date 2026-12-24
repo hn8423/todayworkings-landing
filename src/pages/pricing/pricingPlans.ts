@@ -33,7 +33,6 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     name: "현장 운영형",
-    badge: "가장 많이 선택하는 플랜",
     description: "여러 현장을 체계적으로 운영하는 기업용",
     priceAnnual: "4,800,000",
     priceMonthly: "월 환산 약 40만원",
