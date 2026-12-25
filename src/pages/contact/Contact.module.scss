@@ -230,6 +230,14 @@
   }
 }
 
+.trap_field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .form_actions {
   text-align: center;
   margin-top: 40px;
