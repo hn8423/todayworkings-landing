@@ -1,8 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { format } from "date-fns";
 import { ko } from "date-fns/locale";
 import styles from "./Contact.module.scss";
 import emailjs from "@emailjs/browser";
+import {
+  TRAP_FIELD_NAME,
+  isCoolingDown,
+  isTrapFilled,
+  markSent,
+} from "./contactGuard";
 
 export default function Contact() {
   const companySizeOptions = [
@@ -52,6 +58,7 @@ export default function Contact() {
     onoff: "온라인",
   });
   const [isLoading, setIsLoading] = useState(false);
+  const isSendingRef = useRef(false);
 
   const handleInputChange = (
     e: React.ChangeEvent<
@@ -80,14 +87,23 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (isLoading) return;
+    if (isLoading || isSendingRef.current) return;
     if (!canSubmit()) {
       alert("모든 항목을 입력해주세요.");
+      return;
+    }
+    if (isTrapFilled(new FormData(e.currentTarget))) {
+      alert("메일 발신에 실패했습니다.");
+      return;
+    }
+    if (isCoolingDown()) {
+      alert("잠시 후 다시 시도해주세요.");
       return;
     }
 
     try {
       setIsLoading(true);
+      isSendingRef.current = true;
       emailjs
         .send("service_moea9ri", "template_rp8mpwq", {
           title: formData.title,
@@ -103,6 +119,7 @@ export default function Contact() {
         })
         .then((res) => {
           if (res.text === "OK") {
+            markSent();
             alert("성공적으로 메일이 발신되었습니다!");
             setFormData({
               title: "오늘의작업장 이메일 문의",
@@ -118,8 +135,16 @@ export default function Contact() {
               onoff: "온라인",
             });
           }
+        })
+        .catch((error) => {
+          console.error(error);
+          alert("메일 발신에 실패했습니다.");
+        })
+        .finally(() => {
+          isSendingRef.current = false;
         });
     } catch (error) {
+      isSendingRef.current = false;
       console.error(error);
       alert("메일 발신에 실패했습니다.");
     } finally {
@@ -350,6 +375,17 @@ export default function Contact() {
                   오프라인
                 </label>
               </div>
+            </div>
+
+            {/* 화면과 스크린 리더에 나타나지 않는 칸 (contactGuard 참고) */}
+            <div className={styles.trap_field} aria-hidden="true">
+              <input
+                type="text"
+                name={TRAP_FIELD_NAME}
+                tabIndex={-1}
+                autoComplete="off"
+                defaultValue=""
+              />
             </div>
 
             {/* 제출 버튼 */}
