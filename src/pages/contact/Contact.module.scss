@@ -137,6 +137,19 @@
 .date_input_group {
   display: flex;
   gap: 10px;
+
+  // 좁은 휴대폰에서 시간 선택칸이 화면 오른쪽으로 밀려 나가지 않게 두 칸이 함께 줄어든다
+  @media (max-width: 480px) {
+    > * {
+      min-width: 0;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .time_select {
+      flex: 0 0 110px;
+    }
+  }
 }
 
 .time_select {
