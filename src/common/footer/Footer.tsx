@@ -44,10 +44,7 @@ export default function Footer() {
               <div className={styles.contact_item}>
                 <span className={styles.contact_label}>Address.</span>
                 <div className={styles.address_text}>
-                  <span>
-                    서울특별시 금천구 가산동 가산디지털1로 142, 1307호
-                  </span>
-                  <span>인천광역시 연수구 갯벌로 12 B동 413, 414호</span>
+                  <span>서울특별시 서초구 서운로 226, 316호</span>
                 </div>
               </div>
             </div>
@@ -117,17 +114,17 @@ export default function Footer() {
           {/* 회사 정보 */}
           <div className={styles.company_info}>
             <h3 className={styles.company_name}>
-              주식회사 오늘의작업장(TodayWorkings Co., Ltd.)
+              오늘의작업장(TodayWorkings)
             </h3>
             <div className={styles.company_details}>
               <span>사업자번호 : 576-21-02397</span>
-              <span>대표이사 : 김현인</span>
+              <span>대표 : 김현인</span>
             </div>
           </div>
 
           {/* 저작권 */}
           <div className={styles.copyright}>
-            <p>© Todayworkings Co. All rights reserved.</p>
+            <p>© Todayworkings. All rights reserved.</p>
           </div>
         </div>
       </div>

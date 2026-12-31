@@ -7,6 +7,7 @@ import RiskFineNotice from "../../common/riskFineNotice/RiskFineNotice";
 import CaseStudies from "../../common/caseStudies/CaseStudies";
 import styles from "./Home.module.scss";
 import { ScrollAnimationContainer } from "../../feature/scrollAnimation/ScrollAnimationContainer";
+import { COST_COMPARISONS } from "../../content/landingContent";
 import { InfiniteScroll } from "../../common/infiniteScroll/InfiniteScroll";
 
 // 파트너 로고
@@ -186,27 +187,49 @@ export default function Home() {
                 외주보다 나은 이유
               </h2>
               <p>
-                기본 개발 비용과 유지 보수 비용이 없는 오늘의작업장에서는
+                처음부터 전체를 만들지 않고, 꼭 필요한 기능 한 블록부터
                 <br />
-                합리적인 비용으로 2-3일 이내에 바로 현장에 도입할 수 있습니다.
+                시작하므로 외주보다 초기 부담이 적습니다.
               </p>
               <p>
-                필요 시 초기에만 커스터마이징 서류를 제작하여
+                단일 블록은 500만 원대부터 시작하고,
                 <br />
-                추가 비용 없이 계속 사용해 보세요.
+                과업 범위에 맞춰 견적을 드립니다.
               </p>
             </div>
             <p className={styles.notice}>
-              *단, 새로운 커스터마이징 추가 시 비용 발생
+              *월·연간 유지비와 기능 추가 비용은 범위를 정할 때 안내드립니다
             </p>
           </ScrollAnimationContainer>
           <ScrollAnimationContainer desktopWidth="65%">
-            <div className={styles.benefits_image}>
-              <img
-                src="/images/home/todayworkings_home_2nd_banner.webp"
-                alt="오늘의작업장과 개발 외주의 초기 비용, 개발 기간, 유지보수 비교표"
-                loading="lazy"
-              />
+            <div className={styles.compare_grid}>
+              {COST_COMPARISONS.map((column) => (
+                <div
+                  key={column.name}
+                  className={`${styles.compare_card} ${
+                    column.highlighted ? styles.compare_card_highlighted : ""
+                  }`}
+                >
+                  <h3 className={styles.compare_name}>{column.name}</h3>
+                  <img
+                    className={styles.compare_image}
+                    src={column.image}
+                    alt=""
+                    loading="lazy"
+                  />
+                  <dl className={styles.compare_list}>
+                    {column.rows.map((row) => (
+                      <div key={row.label} className={styles.compare_row}>
+                        <dt>
+                          {row.label}
+                          {row.note && <small>{row.note}</small>}
+                        </dt>
+                        <dd>{row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
             </div>
           </ScrollAnimationContainer>
         </div>
