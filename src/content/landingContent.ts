@@ -104,3 +104,44 @@ export const EXTRA_MODULES: readonly ExtraModule[] = [
     ],
   },
 ];
+
+export interface CostComparisonRow {
+  readonly label: string;
+  readonly value: string;
+  readonly note?: string;
+}
+
+export interface CostComparison {
+  readonly name: string;
+  readonly image: string;
+  readonly highlighted: boolean;
+  readonly rows: readonly CostComparisonRow[];
+}
+
+/** 홈 '외주보다 나은 이유' 비교표. 첫 줄은 강조해서 보여 준다. */
+export const COST_COMPARISONS: readonly CostComparison[] = [
+  {
+    name: "오늘의작업장",
+    image: "/images/home/home_compare_todayworkings.webp",
+    highlighted: true,
+    rows: [
+      { label: "시작 비용", value: "500만 원대부터", note: "단일 블록 기준" },
+      { label: "맞춤 개발", value: "과업 범위별 견적" },
+      { label: "세팅 기간", value: "평균 1~2주", note: "기존 현장 서류 기준" },
+      { label: "유지보수", value: "월·연간 유지비" },
+      { label: "기능 추가", value: "블록별 견적" },
+    ],
+  },
+  {
+    name: "개발 외주",
+    image: "/images/home/home_compare_outsourcing.webp",
+    highlighted: false,
+    rows: [
+      { label: "초기 비용", value: "5,000만 원 이상" },
+      { label: "기본 개발", value: "5천만~1억 원", note: "앱, 웹 기준" },
+      { label: "개발 기간", value: "6개월~1년" },
+      { label: "유지보수", value: "비용 발생" },
+      { label: "추가 서류 개발", value: "비용 발생" },
+    ],
+  },
+];

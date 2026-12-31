@@ -19,7 +19,7 @@ export const ROUTE_META: readonly RouteMeta[] = [
     title: "오늘의작업장 | 안전관리 AX, 모바일 안전작업허가서·위험성평가 시스템",
     description:
       "안전작업허가서, 위험성평가, TBM, 전자서명을 모바일로 기록하고 백오피스에서 관리하는 안전관리 시스템 오늘의작업장. 결재 전 AI 검토를 더한 안전관리 AX를 준비하고 있습니다.",
-    lastModified: "2026-12-24",
+    lastModified: "2026-12-31",
   },
   {
     path: "/ax",
@@ -74,8 +74,8 @@ export const ROUTE_META: readonly RouteMeta[] = [
     label: "가격 안내",
     title: "안전관리 시스템 가격 안내 | 오늘의작업장",
     description:
-      "오늘의작업장 연간 요금은 현장 시작형 240만원, 현장 운영형 480만원, 본사 통합형 960만원입니다(VAT 별도). 도입 문의부터 현장 적용까지의 과정도 확인하세요.",
-    lastModified: "2026-12-24",
+      "오늘의작업장 비용은 과업 맞춤 개발비와 월·연간 유지비로 나뉘고, 단일 블록은 500만 원대부터 시작합니다. 과업 범위에 맞춰 견적을 드립니다. 도입 문의부터 현장 적용까지의 과정도 확인하세요.",
+    lastModified: "2026-12-31",
   },
   {
     path: "/contact",
@@ -83,7 +83,7 @@ export const ROUTE_META: readonly RouteMeta[] = [
     title: "도입 문의 | 오늘의작업장",
     description:
       "서비스 설명, 도입, 견적, 미팅 등 오늘의작업장 안전보건관리체계 시스템에 대해 궁금한 점을 문의해 주세요.",
-    lastModified: "2026-12-24",
+    lastModified: "2026-12-31",
   },
   {
     path: "/faq",
