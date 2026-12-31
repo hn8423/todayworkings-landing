@@ -140,19 +140,19 @@ export default function Pricing() {
                 <div className={styles.process_image_container}>
                   <img
                     src="/images/pricing/pricing_process_image_2.png"
-                    alt="킥오프 미팅"
+                    alt="킥오프 미팅 및 계약"
                     className={styles.process_image}
                   />
                 </div>
                 <div className={styles.process_content_wrapper}>
                   <h3 className={styles.process_title}>
                     <span className={styles.process_number}>02.</span> 킥오프
-                    미팅
+                    미팅 및 계약
                   </h3>
                   <p className={styles.process_description}>
                     프로젝트 팀과 고객과의 처음 가지는 모임(미팅)에서 당사
                     현장에 필요한 기본요소들을 확정하고, 도입할 서류를 공유
-                    받습니다.
+                    받습니다. 견적을 정한 뒤 계약서를 작성합니다.
                   </p>
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function Pricing() {
                     시작
                   </h3>
                   <p className={styles.process_description}>
-                    플랫폼 도입에 필요한 내부 기획, 디자인, 개발 회의를 거쳐
+                    계약서를 작성한 뒤 내부 기획, 디자인, 개발 회의를 거쳐
                     해당 서류에 대한 개발이 시작됩니다.
                   </p>
                 </div>
@@ -224,18 +224,16 @@ export default function Pricing() {
                 <div className={styles.process_image_container}>
                   <img
                     src="/images/pricing/pricing_process_image_6.webp"
-                    alt="현장 도입 및 계약 진행"
+                    alt="현장 도입"
                     className={styles.process_image}
                   />
                 </div>
                 <div className={styles.process_content_wrapper}>
                   <h3 className={styles.process_title}>
                     <span className={styles.process_number}>06.</span> 현장 도입
-                    및 계약 진행
                   </h3>
                   <p className={styles.process_description}>
-                    당사용 서비스가 완성되고 현장에 도입될 준비가 완료되면
-                    계약을 진행합니다.
+                    당사용 서비스가 완성되고 준비가 완료되면 현장에 도입합니다.
                   </p>
                 </div>
               </div>
