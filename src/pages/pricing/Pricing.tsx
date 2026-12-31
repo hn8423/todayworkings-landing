@@ -44,8 +44,8 @@ export default function Pricing() {
           <div className={styles.plans_banner_container}>
             <div className={styles.banner_item}>
               <img
-                src="/images/pricing/pricing_small_banner_1.png"
-                alt="기본 제공"
+                src="/images/pricing/pricing_banner_basic.png"
+                alt="기본 제공: 기본 세팅(부서, 직책 등), 법률 상담(안전 컨설팅), 플랫폼 매뉴얼 및 교육"
                 className={styles.banner_image}
               />
             </div>
@@ -65,8 +65,8 @@ export default function Pricing() {
             </div>
             <div className={styles.banner_item}>
               <img
-                src="/images/pricing/pricing_small_banner_4.png"
-                alt="사용량 기반 결제"
+                src="/images/pricing/pricing_banner_maintenance.png"
+                alt="월·연간 유지비: 서버 운영과 자료 보관, 오류 수정과 사용 문의 응대, 현장이 바뀔 때 작은 수정, 월 또는 연 단위 선택"
                 className={styles.banner_image}
               />
             </div>
