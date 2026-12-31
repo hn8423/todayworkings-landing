@@ -29,9 +29,8 @@ describe("buildStructuredData", () => {
     AX_AREAS.forEach((area) => expect(features).not.toContain(area.ai));
   });
 
-  it("publishes numeric prices", () => {
-    const offers = nodeOf("/pricing", "SoftwareApplication")?.offers as readonly { price: string }[];
-    expect(offers.map((offer) => offer.price)).toEqual(["2400000", "4800000", "9600000"]);
+  it("does not publish fixed prices, because every quote depends on the scope", () => {
+    expect(nodeOf("/pricing", "SoftwareApplication")?.offers).toBeUndefined();
   });
 
   it("turns the AX questions into an FAQPage", () => {

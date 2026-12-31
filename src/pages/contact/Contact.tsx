@@ -145,15 +145,13 @@ export default function Contact() {
 
             <div className={styles.contact_item}>
               <h3 className={styles.contact_label}>E-Mail.</h3>
-              <p className={styles.contact_value}>lucy@todayworkings.kr</p>
+              <p className={styles.contact_value}>joseph@todayworkings.com</p>
             </div>
 
             <div className={styles.contact_item}>
               <h3 className={styles.contact_label}>Address</h3>
               <p className={styles.contact_value}>
-                서울특별시 금천구 가산동 가산디지털1로 142, 1307호
-                <br />
-                인천광역시 연수구 갯벌로 12 B동 413, 414호
+                서울특별시 서초구 서운로 226, 316호
               </p>
             </div>
           </div>

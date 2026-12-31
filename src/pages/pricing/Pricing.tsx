@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import styles from "./Pricing.module.scss";
-import { pricingPlans } from "./pricingPlans";
+import { COST_PARTS } from "./costParts";
 
 function CheckIcon() {
   return (
@@ -30,9 +31,9 @@ export default function Pricing() {
       <section className={styles.hero_section}>
         <div className={styles.hero_content}>
           <h1 className={styles.hero_title}>
-            서비스 항목·사용량·규모에 맞는
+            현장과 과업 범위에 맞춘
             <br />
-            오늘의작업장 가격 플랜
+            오늘의작업장 맞춤 견적
           </h1>
         </div>
       </section>
@@ -263,66 +264,42 @@ export default function Pricing() {
         </div>
       </section>
 
-      {/* Subscription Plan Section */}
-      <section className={styles.subscription_section}>
+      {/* Cost Structure Section */}
+      <section className={styles.cost_section}>
         <div className={styles.container}>
           <h2 className={styles.section_title}>
-            <span className={styles.lowlight}>
-              사용자 수 상관없이, 연간 고정 요금으로
-            </span>
-            <br />
-            합리적인 오늘의작업장 연간 구독플랜
+            맞춤 개발비와 유지비,
+            <br />두 가지로 나뉩니다
           </h2>
           <p className={styles.section_subtitle}>
-            * VAT 별도. 기본 스토리지 초과, 서류 커스터마이징 가격 별도
+            정해진 요금표 대신, 필요한 과업의 범위를 함께 정한 뒤 견적을
+            드립니다
           </p>
-          <div className={styles.pricing_cards}>
-            {pricingPlans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`${styles.pricing_card} ${
-                  plan.highlighted ? styles.highlighted : ""
-                }`}
-              >
-                <div className={styles.plan_name_row}>
-                  <h3 className={styles.plan_name}>{plan.name}</h3>
-                  {plan.badge && (
-                    <span className={styles.plan_badge}>⭐ {plan.badge}</span>
-                  )}
+          <div className={styles.cost_cards}>
+            {COST_PARTS.map((part) => (
+              <div key={part.name} className={styles.cost_card}>
+                <div className={styles.cost_name_row}>
+                  <h3 className={styles.cost_name}>{part.name}</h3>
+                  <span className={styles.cost_badge}>{part.badge}</span>
                 </div>
-                <p className={styles.plan_desc}>{plan.description}</p>
-
-                <div className={styles.price_block}>
-                  <span className={styles.price_prefix}>연</span>
-                  <span className={styles.price_amount}>{plan.priceAnnual}</span>
-                  <span className={styles.price_unit}>원</span>
-                </div>
-                <p className={styles.price_monthly}>({plan.priceMonthly})</p>
-
-                <div className={styles.spec_row}>{plan.documents}</div>
-                <div className={styles.spec_row}>{plan.storage}</div>
-
-                <p className={styles.features_label}>포함되는 기능</p>
                 <ul className={styles.feature_list}>
-                  {plan.features.map((feature) => (
-                    <li key={feature} className={styles.feature_row}>
+                  {part.items.map((item) => (
+                    <li key={item} className={styles.feature_row}>
                       <CheckIcon />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className={styles.recommended_label}>✅ 추천 기업</p>
-                <ul className={styles.feature_list}>
-                  {plan.recommended.map((item) => (
-                    <li key={item} className={styles.recommend_row}>
-                      {item}
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
+          <p className={styles.cost_note}>
+            단일 블록은 500만 원대부터 시작하고, 기능을 더할 때도 블록마다 같은
+            방식으로 견적을 드립니다.
+          </p>
+          <Link to="/contact" className={styles.cost_button}>
+            맞춤 견적 문의하기
+          </Link>
         </div>
       </section>
     </div>

@@ -1,5 +1,4 @@
 import { AX_FAQ, type QuestionAnswer } from "../content/axContent";
-import { pricingPlans } from "../pages/pricing/pricingPlans";
 import { SITE_NAME, SITE_URL, type RouteMeta } from "./routeMeta";
 
 type JsonLd = Readonly<Record<string, unknown>>;
@@ -22,8 +21,8 @@ const ORGANIZATION: JsonLd = {
     "@type": "PostalAddress",
     addressCountry: "KR",
     addressRegion: "서울특별시",
-    addressLocality: "금천구",
-    streetAddress: "가산디지털1로 142, 1307호",
+    addressLocality: "서초구",
+    streetAddress: "서운로 226, 316호",
   },
   sameAs: [
     "https://www.instagram.com/todayworkings.kr/",
@@ -62,13 +61,6 @@ const SOFTWARE: JsonLd = {
     "적격수급업체 평가와 안전보건관리계획서 결재",
   ],
   publisher: { "@id": ORGANIZATION_ID },
-  offers: pricingPlans.map((plan) => ({
-    "@type": "Offer",
-    name: `${plan.name} (연간, VAT 별도)`,
-    price: plan.priceAnnual.replace(/,/g, ""),
-    priceCurrency: "KRW",
-    url: `${SITE_URL}/pricing`,
-  })),
 };
 
 /** FAQ 페이지에 보이는 답변을 짧게 옮긴 것. 화면 문구를 고치면 함께 고친다. */
